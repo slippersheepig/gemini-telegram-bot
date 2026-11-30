@@ -8,4 +8,7 @@ COPY --from=builder /gemini/src/ .
 COPY --from=builder /gemini/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
 CMD [ "python", "main.py" ]
